@@ -1,70 +1,211 @@
-# Getting Started with Create React App
+Initiative Tracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Uma ferramenta web simples e intuitiva para organizar iniciativas de combate em RPGs de mesa online.
 
-## Available Scripts
+Sobre o Projeto
 
-In the project directory, you can run:
+O Initiative Tracker foi criado para resolver um problema comum em mesas de RPG online: manter a ordem de iniciativa visível para todos os jogadores durante os combates.
 
-### `npm start`
+Em muitas sessões, o mestre precisa compartilhar constantemente a ordem dos turnos ou manter uma lista visível em uma transmissão. O Initiative Tracker centraliza essa informação em uma interface limpa e organizada, permitindo que todos acompanhem facilmente quem já agiu e quem será o próximo participante do combate.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+O sistema foi desenvolvido para ser compatível com diversos sistemas de RPG, sem depender de regras específicas.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Acesse o Projeto
 
-### `npm test`
+https://iniciative-tracker-six.vercel.app/
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Principais Funcionalidades
+Cadastro de Participantes
 
-### `npm run build`
+Adicione qualquer participante ao combate:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Personagens Jogadores (PCs)
+NPCs
+Monstros
+Chefes
+Invocações
+Qualquer outra criatura
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Cada participante pode possuir:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Nome personalizado
+Imagem personalizada
+Modificador de iniciativa opcional
+Rolagem Automática de Iniciativa
 
-### `npm run eject`
+O sistema realiza automaticamente:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Rolagem de 1d20
+Aplicação de modificadores positivos ou negativos
+Exibição do valor final obtido
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Exemplo:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Rolagem: 14
+Modificador: +3
+Resultado Final: 17
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Ordenação Automática
 
-## Learn More
+Após a rolagem, todos os participantes são organizados automaticamente em ordem de iniciativa.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Isso permite que o combate comece imediatamente sem necessidade de cálculos ou organização manual.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Reorganização Manual
 
-### Code Splitting
+Caso o mestre deseje alterar a ordem:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Os participantes podem ser arrastados e reposicionados livremente.
+A interface atualiza instantaneamente a nova ordem.
 
-### Analyzing the Bundle Size
+Ideal para regras especiais, empates ou decisões narrativas.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Edição de Participantes
 
-### Making a Progressive Web App
+Após serem adicionados, os participantes podem ser:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Editados
+Renomeados
+Ter suas imagens alteradas
+Ter seus modificadores ajustados
+Remoção de Participantes
 
-### Advanced Configuration
+Qualquer participante pode ser removido da lista durante o combate.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Quantidade Ilimitada de Participantes
 
-### Deployment
+Não existe limite para o número de participantes.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Quando necessário, a lista torna-se rolável (scrollável), mantendo a usabilidade mesmo em batalhas grandes.
 
-### `npm run build` fails to minify
+Compatibilidade com Sistemas de RPG
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+O Initiative Tracker não foi desenvolvido para um sistema específico.
+
+Ele pode ser utilizado em praticamente qualquer RPG que utilize algum conceito de iniciativa, incluindo:
+
+Dungeons & Dragons
+Pathfinder
+Tormenta
+Ordem Paranormal
+Call of Cthulhu
+Savage Worlds
+Sistemas próprios (Homebrew)
+Interface
+
+O projeto possui uma interface:
+
+Simples
+Moderna
+Organizada
+Fácil de utilizar
+
+Além disso:
+
+Funciona em computadores
+Funciona em tablets
+Funciona em celulares
+Layout responsivo para diferentes tamanhos de tela
+Tecnologias Utilizadas
+Frontend
+React
+TypeScript
+HTML5
+CSS3
+Ferramentas
+Create React App (CRA)
+Vercel
+Instalação Local
+Pré-requisitos
+Node.js
+npm ou yarn
+Clonando o Projeto
+git clone <repositorio>
+
+Entre na pasta:
+
+cd initiative-tracker
+Instalando Dependências
+
+Com npm:
+
+npm install
+
+Ou com yarn:
+
+yarn
+Executando o Projeto
+
+Com npm:
+
+npm start
+
+Ou com yarn:
+
+yarn start
+
+O projeto será iniciado em:
+
+http://localhost:3000
+Como Utilizar
+1. Adicione os participantes
+
+Insira:
+
+Nome
+Imagem
+Modificador de iniciativa (opcional)
+2. Role as iniciativas
+
+O sistema realizará automaticamente as rolagens de d20.
+
+3. Revise a ordem
+
+Os participantes serão organizados automaticamente.
+
+4. Ajuste se necessário
+
+Arraste os participantes para alterar a ordem manualmente.
+
+5. Inicie o combate
+
+Compartilhe a tela com os jogadores e mantenha todos informados sobre a ordem de ação.
+
+Roadmap
+
+Funcionalidades em estudo para versões futuras:
+
+Controle de turnos
+Controle de rodadas
+Destaque visual do participante atual
+Cronômetro de turno
+Modo escuro
+Salvamento de combates
+Exportação de encontros
+Sistema de salas
+Compartilhamento online
+Sincronização em tempo real
+Rastreamento de pontos de vida
+Condições de status
+Histórico de combate
+Rolagem integrada de dados
+Contribuindo
+
+Como projeto Open Source, contribuições são bem-vindas.
+
+Você pode contribuir através de:
+
+Correção de bugs
+Melhorias de interface
+Novas funcionalidades
+Melhorias de performance
+Sugestões de usabilidade
+Licença
+
+Este projeto é distribuído como software de código aberto.
+
+A licença definitiva será definida futuramente.
+
+Objetivo
+
+O Initiative Tracker busca tornar os combates de RPG online mais organizados, rápidos e fáceis de acompanhar, permitindo que mestres e jogadores foquem no que realmente importa: a aventura.
