@@ -97,6 +97,7 @@ export default function InitiativeModal({
           >
             {croppedImage ? (
               <img
+                alt="img"
                 src={croppedImage.preview}
                 className="absolute inset-0 w-full h-full object-cover"
               />

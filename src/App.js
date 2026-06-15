@@ -1,7 +1,5 @@
 import './App.css';
-import Menu from './menu';
 import Side from './side/index.tsx';
-import Dices from './dices';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { TooltipProvider } from "@/components/ui/tooltip.tsx"
 

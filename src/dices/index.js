@@ -1,5 +1,4 @@
 import './dices.css';
-import Button from 'react-bootstrap/Button';
 import Dicepool from './dicepool/index.tsx';
 
 function Dices() {
