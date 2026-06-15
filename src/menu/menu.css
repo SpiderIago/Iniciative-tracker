@@ -1,0 +1,14 @@
+.menu{
+    height: 40px;
+    background-color: red;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-content: center;
+    padding: 10px;
+
+    .menu-icon{
+        font-size: 30px;
+        margin-right: 5px;
+    }
+
+}

@@ -1,0 +1,10 @@
+.element{
+    height: 120px;
+    width: 100%;
+    background-color: yellow;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    position: relative
+}

@@ -1,0 +1,37 @@
+.dices{
+    background-color: white;
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    
+    .dicearea{
+        background-color: white;
+        border-radius: 10px;
+        margin: 20px;
+
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 10px;
+
+        .dicemenu{
+          height: 50px;
+        }
+
+        .dicepool{
+          display: inline-flex;
+
+            .dice{
+              height: 200px;
+              width: 200px;
+              background: 'red';
+              text-align: 'center';
+            }
+        }
+
+        .dicesetting{
+           height: 80px;
+           display: grid;
+           grid-template-rows: 1fr auto; 
+        }
+    }
+}
