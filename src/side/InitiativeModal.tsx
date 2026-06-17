@@ -22,7 +22,8 @@ export default function InitiativeModal({
   onAddCharacter,
 }: Props) {
   const [name, setName] = useState("")
-  const [bonus, setBonus] = useState(0)
+  const [bonus, setBonus] = useState<number | undefined>(undefined)
+  const [actions, setActions] = useState<number | undefined>(undefined)
   const [isEnemy, setIsEnemy] = useState(false)
 
   const [rawImage, setRawImage] = useState<string | null>(null)
@@ -31,7 +32,8 @@ export default function InitiativeModal({
 
   function resetForm() {
     setName("")
-    setBonus(0)
+    setBonus(undefined)
+    setActions(undefined)
     setIsEnemy(false)
     setRawImage(null)
     setCroppedImage(null)
@@ -49,7 +51,7 @@ export default function InitiativeModal({
 
   async function handleAdd() {
     if (!name.trim()) return
-
+    let QtdAction = 1
     let avatarId = null
 
     if (croppedImage) {
@@ -57,20 +59,31 @@ export default function InitiativeModal({
       await saveImage(avatarId, croppedImage.blob)
     }
 
-    onAddCharacter({
-      id: crypto.randomUUID(),
-      name,
-      bonus,
-      isEnemy,
-      avatar: avatarId,
-    })
+    if(bonus === undefined){
+      setBonus(0)
+    }
+
+    if(actions !== undefined){
+      QtdAction = actions
+    }
+
+    [...Array(QtdAction)].map((_, index) => (
+      onAddCharacter({
+        id: crypto.randomUUID(),
+        name,
+        bonus,
+        isEnemy,
+        avatar: avatarId,
+      })
+    ))
 
     reset()
   }
 
   function reset() {
     setName("")
-    setBonus(0)
+    setBonus(undefined)
+    setActions(undefined)
     setIsEnemy(false)
     setRawImage(null)
     setCroppedImage(null)
@@ -103,7 +116,7 @@ export default function InitiativeModal({
               />
             ) : (
               <span className="text-muted-foreground">
-                Arraste ou clique para adicionar imagem
+                Clique para adicionar imagem
               </span>
             )}
 
@@ -167,18 +180,33 @@ export default function InitiativeModal({
           </div>
 
 
-          {/* Bônus */}
-          <input
-            type="number"
-            value={bonus}
-            onChange={e => setBonus(Number(e.target.value))}
-            className="w-full px-3 py-2 rounded-md
-              bg-zinc-800 text-zinc-100
-              border border-zinc-700
-              placeholder:text-zinc-400
-              focus:outline-none focus:ring-2 focus:ring-primary"
-            placeholder="Bônus de iniciativa"
-          />
+          <div className="flex items-center gap-2">
+            {/* Bônus */}
+            <input
+              type="number"
+              value={bonus}
+              onChange={e => setBonus(Number(e.target.value))}
+              className="w-full px-3 py-2 rounded-md
+                bg-zinc-800 text-zinc-100
+                border border-zinc-700
+                placeholder:text-zinc-400
+                focus:outline-none focus:ring-2 focus:ring-primary"
+              placeholder="Bônus de iniciativa"
+            />
+
+            {/* Ações */}
+            <input
+              type="number"
+              value={actions}
+              onChange={e => setActions(Number(e.target.value))}
+              className="w-full px-3 py-2 rounded-md
+                bg-zinc-800 text-zinc-100
+                border border-zinc-700
+                placeholder:text-zinc-400
+                focus:outline-none focus:ring-2 focus:ring-primary"
+              placeholder="N° de Ações"
+            />
+          </div>
 
           <button
             onClick={handleAdd}
