@@ -4,6 +4,11 @@ import { ImageCropModal } from "./ImageCropModal.tsx"
 import { saveImage } from "../lib/imageDB.tsx"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faUserShield, faSkull } from "@fortawesome/free-solid-svg-icons"
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "../components/ui/tooltip.tsx"
 
 type Props = {
   open: boolean
@@ -144,39 +149,31 @@ export default function InitiativeModal({
             />
 
             {/* Toggle Ally / Enemy */}
-            <div className="relative group">
-              <button
-                type="button"
-                onClick={() => setIsEnemy(prev => !prev)}
-                className={`
-                  w-10 h-10 flex items-center justify-center rounded-md border
-                  transition-colors
-                  ${isEnemy
-                    ? "bg-red-500 text-white border-red-500"
-                    : "bg-green-500 text-white border-green-500"}
-                `}
-              >
-                <FontAwesomeIcon
-                  icon={isEnemy ? faSkull : faUserShield}
-                  className="text-lg"
-                />
-              </button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onClick={() => setIsEnemy(prev => !prev)}
+                  className={`
+                    w-10 h-10 flex items-center justify-center rounded-md border
+                    transition-colors
+                    ${isEnemy
+                      ? "bg-red-500 text-white border-red-500"
+                      : "bg-green-500 text-white border-green-500"}
+                  `}
+                >
+                  <FontAwesomeIcon
+                    icon={isEnemy ? faSkull : faUserShield}
+                    className="text-lg"
+                  />
+                </button>
+              </TooltipTrigger>
 
-              {/* Tooltip */}
-              <div
-                className="
-                  pointer-events-none
-                  absolute bottom-full mb-2 left-1/2 -translate-x-1/2
-                  whitespace-nowrap
-                  rounded-md bg-black text-white text-xs px-2 py-1
-                  opacity-0 group-hover:opacity-100
-                  transition-opacity
-                  z-50
-                "
-              >
+              <TooltipContent>
                 {isEnemy ? "Inimigo" : "Aliado"}
-              </div>
-            </div>
+              </TooltipContent>
+            </Tooltip>
+ 
           </div>
 
 

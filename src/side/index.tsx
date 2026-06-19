@@ -100,7 +100,7 @@ export default function InitiativeTracker() {
       pr-5
     ">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Iniciativa</h2>
+        <h2 className="text-xl text-light font-semibold">Iniciativa</h2>
 
         <div className="flex gap-2">
           {/* Rolar iniciativa */}
@@ -148,6 +148,7 @@ export default function InitiativeTracker() {
                   flex items-center justify-center
                   rounded-md
                   border
+                  bg-light
                   hover:bg-muted
                   transition
                 "
